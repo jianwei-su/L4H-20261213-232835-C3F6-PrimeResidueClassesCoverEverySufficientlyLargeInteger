@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $k\\ge 3$",
+      "id": "threshold",
+      "lean_fragment": "∀ k : Nat, k ≥ 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个素数 $p$ 的剩余都取标准代表元 $0\\le a_p<p$。",
+      "id": "residues",
+      "lean_fragment": "∃ a : Nat → Nat, ∃ N : Nat, (∀ p : Nat, p.Prime → a p < p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Once $k$ is fixed, use the same family of residues for all sufficiently large $n$.",
+      "id": "tail",
+      "lean_fragment": "∃ a : Nat → Nat, ∃ N : Nat, (∀ p : Nat, p.Prime → a p < p) ∧\n    ∀ n ≥ N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$n=a_p+tp$$\n\n其中 $p$ 是某个素数，$t$ 是满足 $t\\ge k$ 的整数？",
+      "id": "representation",
+      "lean_fragment": "∃ p : Nat, ∃ t ≥ k, p.Prime ∧ n = a p + t * p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-85aaed8b82c19502726bcf9664489c0e26713003",
+  "reading": {
+    "en": {
+      "contribution": "The target records one canonical residue for each prime and a cutoff for each threshold. It requires an exact representation for every integer from that cutoff onward.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. Wanfang Chen presented the affirmative solution and its Lean formalization in 2026. His manuscript credits GPT-5.6-sol with generating the mathematical argument. The Formal Conjectures Authors formalized the question.",
+      "motivation": "Deleting the first terms of each prime progression imposes a lower bound on the quotient. The question asks whether a single residue assignment at each threshold still covers every integer beyond a cutoff.",
+      "statement": "For every integer $k\\ge 3$, can one choose a residue $a_p$ for each prime $p$ so that every sufficiently large positive integer $n$ has a representation\n\n$$n=a_p+tp$$\n\nfor some prime $p$ and some integer $t\\ge k$?",
+      "title": "Erdős Problem 279 on covering sufficiently large integers with prime moduli"
+    },
+    "zh": {
+      "contribution": "目标为每个门槛规定一组素数模标准剩余和一个覆盖起点，要求从该起点开始的每个整数都有满足商下界的精确表示。",
+      "credit": "Paul Erdős 与 Ronald L. Graham 在 1980 年的专著中提出原问。陈万方于 2026 年给出肯定解答及 Lean 形式化，手稿注明数学论证由 GPT-5.6-sol 生成。Formal Conjectures 作者组形式化了题面。",
+      "motivation": "删去每个素数等差数列的开头若干项，会给商加上下界。原问考察在每个门槛下，能否用固定的一组剩余类覆盖某个起点之后的全部整数。",
+      "statement": "对每个整数 $k\\ge 3$，能否为每个素数 $p$ 选定一个剩余 $a_p$，使每个充分大的正整数 $n$ 都可写成\n\n$$n=a_p+tp$$\n\n其中 $p$ 是某个素数，$t$ 是满足 $t\\ge k$ 的整数？",
+      "title": "Erdős 第 279 题：用素数模数的剩余类覆盖充分大的整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-232835-C3F6-PrimeResidueClassesCoverEverySufficientlyLargeInteger",
+  "review_scope": {
+    "boundary_cases": "门槛三、商恰为门槛、整数恰为起点及剩余为零都包含在内。对任意低于三的门槛，可直接沿用三的覆盖。",
+    "correspondence": {
+      "conclusion": "闭合命题断言每个门槛都有覆盖。证明该命题给出肯定答案。证明其否定则给出某个门槛，在该门槛下任意固定选类都有任意大的漏点。",
+      "correspondence": "Lean 量词依次固定门槛、选类函数和覆盖起点，再对尾部每个 n 选取素数与商。整数门槛和商因下界至少为三可等价地写成自然数。",
+      "definitions": "每个素数模取唯一标准代表，覆盖是 n 等于该代表加上素数与整数商的乘积。充分大表示存在共同起点，覆盖从该起点开始的每个整数。",
+      "hypotheses": "门槛 k 至少为三。代表元的区间限制专用于素数输入。对每个待覆盖的 n，见证素数须满足素性，整数商须至少为 k。",
+      "reviewer": "site-review-TG7IpBg6Dj5ndJspZJbDTQCCoUrrGLJf6YybE6iai9o",
+      "scope": "固定目标覆盖原书的素数模全尾部问题。原书另外谈到一般模数、几乎处处覆盖以及 Selfridge 的另一种覆盖定义。陈万方定理 1.1 与固定 Lean 声明解决素数模全尾部问题。",
+      "source_statement": "Erdős 与 Graham 1980 年专著第 3 节印本第 29 页首段，明确询问对每个门槛是否能以素数为模数覆盖除有限个例外以外的全部正整数。"
+    },
+    "dependencies": "目标使用 Mathlib 的 Nat.Prime 与自然数算术。陈万方证明中的等差数列素数定理和筛法属于外部解答的证明依赖。",
+    "domains": "门槛 k 与商 t 的有效取值从三开始。自然数 n 通过把起点取为至少一对应到正整数尾部。函数只需在素数输入上作出标准剩余选择。",
+    "nonvacuity": "任何自然数起点都留下无限尾部。每个 n 都必须给出精确见证，且固定选类函数在本门槛的全尾部共享。",
+    "preparer": "site-publication-85aaed8b82c19502726bcf9664489c0e26713003",
+    "reviewer": "site-review-TG7IpBg6Dj5ndJspZJbDTQCCoUrrGLJf6YybE6iai9o",
+    "source_sha256": "5e69c304453c64b7fe48623616e8d4eafb099f594811de024209421173418807",
+    "target_digest": "442726e6e6a2c84de09ad0f3593c1479731b15af331f651fc9f6e2f4309eddc9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Erdős and Graham (1980), section 3, printed page 29, first paragraph, question about all thresholds with prime moduli.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. Wanfang Chen gives the affirmative answer in Theorem 1.1 of his 2026 manuscript and provides an unconditional Lean proof. The manuscript credits GPT-5.6-sol with generating its mathematical argument. The Formal Conjectures Authors formalized the statement.",
+    "revision": "85aaed8b82c19502726bcf9664489c0e26713003",
+    "sha256": "5e69c304453c64b7fe48623616e8d4eafb099f594811de024209421173418807"
+  },
+  "source_digest": "5e69c304453c64b7fe48623616e8d4eafb099f594811de024209421173418807",
+  "sources": {
+    "README.md": {
+      "sha256": "5e69c304453c64b7fe48623616e8d4eafb099f594811de024209421173418807"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ k : Nat, k ≥ 3 →\n  ∃ a : Nat → Nat, ∃ N : Nat, (∀ p : Nat, p.Prime → a p < p) ∧\n    ∀ n ≥ N, ∃ p : Nat, ∃ t ≥ k, p.Prime ∧ n = a p + t * p\n)\n",
+    "state": "preparing",
+    "target_digest": "442726e6e6a2c84de09ad0f3593c1479731b15af331f651fc9f6e2f4309eddc9"
+  },
+  "target_id": "proposition"
+}
