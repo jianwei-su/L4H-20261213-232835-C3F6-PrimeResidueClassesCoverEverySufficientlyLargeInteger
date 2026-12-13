@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "442726e6e6a2c84de09ad0f3593c1479731b15af331f651fc9f6e2f4309eddc9",
-      "source": {
-        "revision": "85aaed8b82c19502726bcf9664489c0e26713003",
-        "path": "README.md",
-        "sha256": "5e69c304453c64b7fe48623616e8d4eafb099f594811de024209421173418807",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Erdős and Graham (1980), section 3, printed page 29, first paragraph, question about all thresholds with prime moduli.",
-        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. Wanfang Chen gives the affirmative answer in Theorem 1.1 of his 2026 manuscript and provides an unconditional Lean proof. The manuscript credits GPT-5.6-sol with generating its mathematical argument. The Formal Conjectures Authors formalized the statement."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $k\\ge 3$, can one choose a residue $a_p$ for each prime $p$ so that every sufficiently large positive integer $n$ has a representation\n\n$$n=a_p+tp$$\n\nfor some prime $p$ and some integer $t\\ge k$?",
@@ -36,7 +23,44 @@
           "title": "Erdős 第 279 题：用素数模数的剩余类覆盖充分大的整数",
           "value": "Lean 命题明确了各量词的顺序。对每个门槛，都要找到同一组剩余和同一个起点，使从起点开始的每个整数都得到覆盖。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "门槛三、商恰为门槛、整数恰为起点及剩余为零都包含在内。对任意低于三的门槛，可直接沿用三的覆盖。",
+        "correspondence": {
+          "conclusion": "闭合命题断言每个门槛都有覆盖。证明该命题给出肯定答案。证明其否定则给出某个门槛，在该门槛下任意固定选类都有任意大的漏点。",
+          "correspondence": "Lean 量词依次固定门槛、选类函数和覆盖起点，再对尾部每个 n 选取素数与商。整数门槛和商因下界至少为三可等价地写成自然数。",
+          "definitions": "每个素数模取唯一标准代表，覆盖是 n 等于该代表加上素数与整数商的乘积。充分大表示存在共同起点，覆盖从该起点开始的每个整数。",
+          "hypotheses": "门槛 k 至少为三。代表元的区间限制专用于素数输入。对每个待覆盖的 n，见证素数须满足素性，整数商须至少为 k。",
+          "reviewer": "site-review-TG7IpBg6Dj5ndJspZJbDTQCCoUrrGLJf6YybE6iai9o",
+          "scope": "固定目标覆盖原书的素数模全尾部问题。原书另外谈到一般模数、几乎处处覆盖以及 Selfridge 的另一种覆盖定义。陈万方定理 1.1 与固定 Lean 声明解决素数模全尾部问题。",
+          "source_statement": "Erdős 与 Graham 1980 年专著第 3 节印本第 29 页首段，明确询问对每个门槛是否能以素数为模数覆盖除有限个例外以外的全部正整数。"
+        },
+        "dependencies": "目标使用 Mathlib 的 Nat.Prime 与自然数算术。陈万方证明中的等差数列素数定理和筛法属于外部解答的证明依赖。",
+        "domains": "门槛 k 与商 t 的有效取值从三开始。自然数 n 通过把起点取为至少一对应到正整数尾部。函数只需在素数输入上作出标准剩余选择。",
+        "evidence": {
+          "audit_sha256": "b9ffe5d40b8e39ebc1188d8c1a80e98d6afce5a9bdcb21908b76c029fd9140eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b3543929967b34c328019812c794ad219ffe4d6bf9a8a742beeb9451d07a73e6"
+        },
+        "nonvacuity": "任何自然数起点都留下无限尾部。每个 n 都必须给出精确见证，且固定选类函数在本门槛的全尾部共享。",
+        "preparer": "site-publication-85aaed8b82c19502726bcf9664489c0e26713003",
+        "reviewer": "site-review-TG7IpBg6Dj5ndJspZJbDTQCCoUrrGLJf6YybE6iai9o",
+        "source_sha256": "5e69c304453c64b7fe48623616e8d4eafb099f594811de024209421173418807",
+        "target_digest": "442726e6e6a2c84de09ad0f3593c1479731b15af331f651fc9f6e2f4309eddc9"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős and Graham (1980), section 3, printed page 29, first paragraph, question about all thresholds with prime moduli.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. Wanfang Chen gives the affirmative answer in Theorem 1.1 of his 2026 manuscript and provides an unconditional Lean proof. The manuscript credits GPT-5.6-sol with generating its mathematical argument. The Formal Conjectures Authors formalized the statement.",
+        "revision": "85aaed8b82c19502726bcf9664489c0e26713003",
+        "sha256": "5e69c304453c64b7fe48623616e8d4eafb099f594811de024209421173418807"
+      },
+      "state": "ready",
+      "target_digest": "442726e6e6a2c84de09ad0f3593c1479731b15af331f651fc9f6e2f4309eddc9"
     }
   }
 }

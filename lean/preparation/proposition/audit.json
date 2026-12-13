@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k 等于三时即须满足覆盖义务。若任意门槛低于三，门槛三的见证其商仍满足该较低下界。",
+      "clause": "threshold",
+      "conclusion": "命题对每个可用的 k 要求存在一个覆盖完整尾部的方案。固定一个门槛的存在结论只证明全称断言的一例。",
+      "definitions": "k 表示允许的最小商，也就是从每个标准剩余所生成的递增等差数列中保留哪些项的门槛。",
+      "dependencies": "把整数门槛改用自然数只需要 k ≥ 3 蕴含非负，低门槛的回推只用商下界的传递性。",
+      "hypotheses": "Lean 的蕴含前件 k ≥ 3 对应英文与中文的整数门槛范围。所有能触发前件的整数都有对应的自然数。",
+      "nonvacuity": "自然数三满足前件，且此后每个自然数都满足。全称量词会实际触发无限多个覆盖要求。",
+      "quantifiers": "最外层的全称量词遍历每个满足 k 至少为三的门槛。选类函数与起点随后存在，均可依赖这个 k。",
+      "scope_and_credit": "原书首段问每个 k 并指出三已困难。索引与固定 Formal Conjectures 题面明确写 k 至少为三。陈万方定理 1.1 量化任意这样的 k。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "下界允许零，上界排除 p。特别是在最小素数二处，允许的值恰好是零和一。",
+      "clause": "residues",
+      "conclusion": "每个素数输入恰对应一个标准代表。后续覆盖见证引用这一函数的值，因此同一个素数在不同 n 处使用同一个剩余类。",
+      "definitions": "a 的值域是自然数，提供下界零。对素数输入约束 a p 小于 p，使它成为模 p 的标准代表。",
+      "dependencies": "使用自然数取值与 Mathlib 素性。外部声明以素数子类型和 Fin p 表达同一选择，MathlibPrelude 的 isPrime_iff_natPrime 给出素性桥接。",
+      "hypotheses": "代表元上界只在 p.Prime 成立时施加，非素数处的函数值可任取，例如统一填零。",
+      "nonvacuity": "所有素数都至少为二，每个允许区间都有元素。赋值的存在条件还须与实际尾部覆盖同时成立。",
+      "quantifiers": "选类函数 a 在 k 之后一次存在。对每个素数 p，同时约束同一函数在 p 处所取的值。",
+      "scope_and_credit": "覆盖同余式来自 Erdős 与 Graham。陈万方定理 1.1 的标准代表区间明写为零到 p 减一，其 Definitions.lean 第 26 行以 Fin 表达。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于 N 时也要覆盖。若 Lean 的起点取零，可以用 max 1 N 作为正起点，而原有覆盖逐点保留。",
+      "clause": "tail",
+      "conclusion": "从起点起无遗漏地覆盖整条尾部。有限区间能覆盖，或覆盖集合的自然密度为一，都不足以单独满足这个量词。",
+      "definitions": "充分大正整数指一个正整数尾部的所有成员。有限例外非空时可取起点高于其最大值，例外为空时可取起点为一。",
+      "dependencies": "尾部与有限例外的等价只依赖自然数序。陈万方 CoversTail 中显式的 N ≥ 1 可通过提高起点接到冻结目标。",
+      "hypotheses": "逐个 n 的表示要求只在 n 达到共同起点时触发。上方代表元条件由合取与整个尾部的覆盖要求一起成立。",
+      "nonvacuity": "对所有有限自然数 N，N 与 N 加上任意自然数都处于该尾部。选取更大的 N 仍留下无限多项需要表示。",
+      "quantifiers": "先对固定 k 选定 a，再选 N，随后才对每个 n ≥ N 全称量化。每个 n 都使用这组 a 和这个 N。",
+      "scope_and_credit": "原书第 29 页写除有限个正整数外全部覆盖。陈万方手稿证明末尾取 N 等于 M0 加一，再对任意 n 达到 N 给出表示。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t 等于 k 时有效。若 n 等于 a p 加 k 乘 p，就正好是该剩余类在此门槛下保留的第一项。",
+      "clause": "representation",
+      "conclusion": "每个 n 必须实得等式左边的整数。结合零到 p 减一的代表条件，等价于 n 落在选定同余类且 k 乘 p 不超过 n。",
+      "definitions": "等式 n = a p + t * p 按标准代表写原书的 a_i 加 t 乘模数。标准剩余条件也令它成为带界的欧几里得除法表示。",
+      "dependencies": "本条只使用自然数加法、乘法、顺序与素性。Chen 的 Covers 用同一等式，书面 Lemma 1.2 说明同余和成熟条件如何推出表示。",
+      "hypotheses": "见证必须满足 p.Prime 和 t ≥ k。因 k 至少为三，允许的整数商均是自然数，反向可将自然数商嵌入整数。",
+      "nonvacuity": "仅取 p 为任意自然数或 t 任意大无法满足要求。素性、精确等式和商下界共同限定见证，例如必有 k 乘 p 不超过 n。",
+      "quantifiers": "对每个尾部整数 n，先存在一个素数模数 p，再存在一个商 t。p 与 t 可随 n 变化，所用 a 仍是前面固定的函数。",
+      "scope_and_credit": "冻结中英题面都写出等号。陈万方手稿第四节用 Lemma 1.2 从移位构造恢复对每个尾部整数的原式表示，固定 Lean 声明也返回该表示。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b3543929967b34c328019812c794ad219ffe4d6bf9a8a742beeb9451d07a73e6",
+  "repository": "lean4human/L4H-20261213-232835-C3F6-PrimeResidueClassesCoverEverySufficientlyLargeInteger",
+  "reviewer_operation": "site-review-TG7IpBg6Dj5ndJspZJbDTQCCoUrrGLJf6YybE6iai9o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "独立核对 Erdős 与 Graham 1980 年专著第 3 节印本第 29 页首段。原文询问素数是否可在每个门槛下充当无限覆盖系统的模数，并把这段的覆盖定义写成除有限个正整数外皆有商达到门槛的表示。原文专门指出门槛三已经困难。覆盖对门槛向下单调，所以从三开始全称量化足以回答原问，也与题目索引及固定 Formal Conjectures 陈述吻合。正整数上的有限例外等价于存在一个共同尾部起点。冻结稿和 Lean 都把选类函数及起点放在逐个 n 之前，把素数和商放在逐个 n 之后。原书随后讨论的一般模数猜想与较弱的密度覆盖各有独立范围。陈万方定理 1.1 和固定的 Erdos279.globalAffirmative 均给出完整素数模问题的肯定答案。合入原题仓并获同一固定候选的正式验收回执后，本站才产生证明结论。",
+  "source_digest": "5e69c304453c64b7fe48623616e8d4eafb099f594811de024209421173418807",
+  "target_id": "proposition"
+}
