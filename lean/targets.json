@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-232835-C3F6-PrimeResidueClassesCoverEverySufficientlyLargeInteger",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "442726e6e6a2c84de09ad0f3593c1479731b15af331f651fc9f6e2f4309eddc9",
+      "source": {
+        "revision": "8af7ce9227ac5b26217597882841583dcb366f02",
+        "path": "README.md",
+        "sha256": "c92c5582871c8208b16c3c92b39be8005939d32248c3638cea5e24f1dd44147a",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős and Graham (1980), section 3, printed page 29, first paragraph, question about all thresholds with prime moduli.",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. Wanfang Chen gives the affirmative answer in Theorem 1.1 of his 2026 manuscript and provides an unconditional Lean proof. The manuscript credits GPT-5.6-sol with generating its mathematical argument. The Formal Conjectures Authors formalized the statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 3$, can one choose a residue $a_p$ for each prime $p$ so that every sufficiently large positive integer $n$ has a representation\n\n$$n=a_p+tp$$\n\nfor some prime $p$ and some integer $t\\ge k$?",
+          "title": "Erdős Problem 279 on covering sufficiently large integers with prime moduli",
+          "value": "The Lean statement fixes the order of the choices. For each threshold, one residue family and one cutoff must cover every integer at or above that cutoff."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 3$，能否为每个素数 $p$ 选定一个剩余 $a_p$，使每个充分大的正整数 $n$ 都可写成\n\n$$n=a_p+tp$$\n\n其中 $p$ 是某个素数，$t$ 是满足 $t\\ge k$ 的整数？",
+          "title": "Erdős 第 279 题：用素数模数的剩余类覆盖充分大的整数",
+          "value": "Lean 命题明确了各量词的顺序。对每个门槛，都要找到同一组剩余和同一个起点，使从起点开始的每个整数都得到覆盖。"
+        }
+      }
+    }
+  }
 }
